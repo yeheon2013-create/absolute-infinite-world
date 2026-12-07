@@ -2,100 +2,77 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>절대무한의 세계 - 첫 번째 프로토타입</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>절대무한의 세계</title>
 <style>
-:root{--gold:#f4d58a;--ink:#f8f2df;--muted:#d7c9a8;--glass:rgba(25,31,30,.72);--line:rgba(244,213,138,.45)}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;background:#1d2928;min-height:100vh}
-.scene{min-height:100vh;position:relative;overflow:hidden;background:
-radial-gradient(ellipse at 50% 38%,rgba(255,221,143,.28),transparent 25%),
-linear-gradient(180deg,rgba(10,24,25,.08),rgba(10,20,18,.82)),
-linear-gradient(130deg,#6e8c83 0%,#b9a77c 30%,#536e65 55%,#283c3b 100%)}
-.scene:before{content:"";position:absolute;inset:0;background:
-linear-gradient(90deg,transparent 0 8%,rgba(31,48,43,.5) 8% 11%,transparent 11% 89%,rgba(31,48,43,.5) 89% 92%,transparent 92%),
-linear-gradient(0deg,rgba(15,25,22,.7),transparent 42%);pointer-events:none}
-.sky{position:absolute;inset:0;opacity:.8;background:radial-gradient(circle at 18% 20%,#fff5c7 0 2px,transparent 3px),radial-gradient(circle at 77% 16%,#fff5c7 0 2px,transparent 3px),radial-gradient(circle at 65% 28%,#fff5c7 0 1px,transparent 2px)}
-.castle{position:absolute;left:50%;top:12%;transform:translateX(-50%);width:min(520px,90vw);height:330px;opacity:.9;filter:drop-shadow(0 18px 18px #182522)}
-.tower{position:absolute;bottom:0;background:linear-gradient(90deg,#6b7568,#c6b78f 50%,#647267);border:2px solid #d7c99c}
-.tower.main{left:34%;width:32%;height:70%;clip-path:polygon(0 15%,15% 15%,15% 0,28% 0,28% 15%,72% 15%,72% 0,85% 0,85% 15%,100% 15%,100% 100%,0 100%)}
-.tower.side{width:18%;height:48%;bottom:0;clip-path:polygon(0 18%,20% 18%,20% 0,80% 0,80% 18%,100% 18%,100% 100%,0 100%)}
-.tower.left{left:17%}.tower.right{right:17%}
-.roof{position:absolute;top:-30px;left:0;width:100%;height:45px;background:#8b5543;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.window{position:absolute;left:45%;top:40%;width:10%;height:24%;border-radius:50% 50% 0 0;background:#ffe9a6;box-shadow:0 0 22px #ffe9a6}
-.crystal{position:absolute;top:26%;left:14%;width:28px;height:48px;background:linear-gradient(#e9fbff,#72c7cb);clip-path:polygon(50% 0,100% 35%,75% 100%,25% 100%,0 35%);filter:drop-shadow(0 0 18px #9df4ef);animation:float 4s ease-in-out infinite}
-.crystal.two{left:auto;right:15%;top:33%;transform:scale(.7);animation-delay:1.5s}
-@keyframes float{50%{translate:0 -15px}}
-.topbar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(14px,4vw,42px);background:linear-gradient(180deg,rgba(14,25,23,.72),transparent)}
-.brand{font-weight:900;letter-spacing:.08em;color:#fff1c7;text-shadow:0 2px 10px #25352c}.resources{display:flex;gap:8px;flex-wrap:wrap}.resource{padding:8px 12px;border:1px solid var(--line);background:rgba(22,34,30,.65);border-radius:3px;font-size:13px}
-.content{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:8px 18px 34px;display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:end;min-height:calc(100vh - 76px)}
-.hero{padding:24px 0 18px}.eyebrow{color:#f5d995;letter-spacing:.2em;font-size:12px;font-weight:800}.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.05;margin:10px 0;text-shadow:0 4px 20px #1b2b26}.hero p{color:#f0e7d2;max-width:520px;line-height:1.7}
-.avatar{width:190px;height:310px;margin:12px auto 0;position:relative;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))}
-.avatar .cape{position:absolute;bottom:0;left:22px;width:146px;height:190px;background:linear-gradient(110deg,#6d342b,#b35b42,#482b2b);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%)}
-.avatar .body{position:absolute;bottom:12px;left:52px;width:86px;height:145px;background:linear-gradient(90deg,#d6c9a7,#f2e6c8 50%,#8b9b89);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
-.avatar .head{position:absolute;top:26px;left:67px;width:56px;height:68px;border-radius:45% 45% 42% 42%;background:linear-gradient(90deg,#c99a78,#f0c9a3);z-index:2}
-.avatar .hair{position:absolute;top:15px;left:59px;width:72px;height:65px;border-radius:55% 55% 25% 25%;background:#e4d8bd;z-index:3;clip-path:polygon(0 0,100% 0,100% 70%,75% 52%,65% 100%,45% 65%,28% 100%,20% 58%,0 80%)}
-.avatar .sword{position:absolute;right:2px;top:100px;width:9px;height:160px;background:linear-gradient(90deg,#9bb7b4,#fff);transform:rotate(18deg);box-shadow:0 0 12px #c7f7ed}
-.avatar .sword:before{content:"";position:absolute;top:95px;left:-12px;width:32px;height:7px;background:#d4b66d}
-.sidepanel{background:linear-gradient(145deg,rgba(31,43,37,.88),rgba(20,29,27,.9));border:1px solid var(--line);padding:18px;box-shadow:0 18px 45px rgba(0,0,0,.25)}
-.sidepanel h2{font-size:18px;margin:0 0 8px;color:#f8dda0}.sidepanel p{font-size:13px;color:var(--muted);line-height:1.6}
-.nav{display:grid;gap:7px;margin-top:14px}.nav button,.action{border:1px solid rgba(244,213,138,.5);background:linear-gradient(90deg,rgba(121,91,51,.5),rgba(48,65,54,.75));color:#fff4d5;padding:12px 14px;text-align:left;font-weight:750;cursor:pointer;transition:.2s}
-.nav button:hover,.action:hover{background:rgba(185,142,74,.55);transform:translateX(2px)}
-.nav small{display:block;color:#d7c9a8;font-weight:400;margin-top:3px}
-.panel{display:none;position:relative;z-index:3;max-width:900px;margin:0 auto 28px;padding:0 18px}
-.panel.active{display:block}.panel-inner{background:rgba(20,30,27,.95);border:1px solid var(--line);padding:20px;box-shadow:0 20px 50px #101a18}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.panel h2{color:#f7d995;margin:0 0 12px}.close{background:none;color:#fff;border:1px solid var(--line);padding:7px 12px;cursor:pointer}
-.result{padding:22px;margin:14px 0;background:linear-gradient(120deg,rgba(177,137,69,.2),rgba(255,255,255,.04));border-left:3px solid var(--gold)}
-.result .tier{font-size:30px;font-weight:900;color:#ffe3a2}.muted{color:var(--muted);font-size:13px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.action{text-align:center;min-width:120px}
-.collection{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin-top:14px}
-.entry{padding:10px;border-bottom:1px solid rgba(244,213,138,.25);background:rgba(255,255,255,.035);font-size:13px}.entry strong{display:block;color:#f3d99f}.entry.locked{opacity:.55}
-.tutorial{position:fixed;inset:0;z-index:10;background:rgba(8,15,14,.78);display:flex;align-items:center;justify-content:center;padding:18px}
-.tutorialbox{max-width:470px;background:#293b34;border:1px solid var(--gold);padding:26px;box-shadow:0 20px 70px #000}.tutorialbox h2{color:#ffe2a0}.tutorialbox p{line-height:1.7;color:#f0e7d2}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#24352f;border:1px solid var(--gold);padding:10px 16px;z-index:20;display:none}
-@media(max-width:760px){.content{grid-template-columns:1fr;min-height:auto;padding-top:210px}.hero{padding-top:0}.avatar{position:absolute;top:-210px;left:50%;transform:translateX(-50%) scale(.68);transform-origin:top center}.sidepanel{margin-top:8px}.castle{top:8%;height:250px}.resources{justify-content:flex-end}.brand{font-size:13px}}
+:root{--gold:#f2d58d;--cream:#fff3d5;--muted:#c9c1a8;--green:#263b32;--deep:#14231f;--line:#a98b50}
+*{box-sizing:border-box}body{margin:0;background:#172722;color:var(--cream);font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}.world{min-height:100vh;background:radial-gradient(ellipse at 50% 10%,#71877a 0,#344d41 35%,#172722 78%);position:relative;overflow:hidden}
+.world:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#101b18 100%),radial-gradient(circle at 20% 18%,#fff4c0 0 1px,transparent 2px),radial-gradient(circle at 80% 24%,#fff4c0 0 2px,transparent 3px);pointer-events:none}
+header{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px max(16px,env(safe-area-inset-left));background:#14231fc9;border-bottom:1px solid #b99b5a66}
+.logo{font-weight:950;letter-spacing:.08em;color:var(--gold)}.resources{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.pill{border:1px solid #b99b5a88;background:#14231fbb;padding:7px 10px;font-size:13px}
+main{position:relative;z-index:1;max-width:1100px;margin:auto;padding:24px 16px 50px}.hero{min-height:220px;padding:28px 18px 34px;display:flex;align-items:end;background:linear-gradient(90deg,#15241ddc,#15241d44),radial-gradient(ellipse at 70% 10%,#d5c08a66,transparent 45%);border-bottom:1px solid #b99b5a77}
+.kicker{font-size:11px;letter-spacing:.22em;color:var(--gold);font-weight:800}.hero h1{font-size:clamp(32px,7vw,58px);margin:8px 0;text-shadow:0 4px 18px #000}.hero p{color:#e2dcc9;line-height:1.65;max-width:560px;margin:0}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.stat{padding:9px 12px;border-left:2px solid var(--gold);background:#172a23c9;font-size:13px}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0 24px}.nav button,.btn{border:1px solid #b99b5a99;background:linear-gradient(110deg,#6d5934,#314a3b);padding:13px 12px;text-align:left;font-weight:800;transition:.15s}.nav button:active,.btn:active{transform:scale(.98)}.nav small{display:block;color:#ded2b3;font-weight:400;font-size:11px;margin-top:4px}
+.section{display:none;border-top:1px solid #b99b5a88;padding:22px 2px}.section.active{display:block}.section h2{color:var(--gold);margin:0 0 12px}.sub{color:var(--muted);font-size:13px;line-height:1.6}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.btn{text-align:center;min-width:100px}.btn:disabled{opacity:.35;cursor:not-allowed}.btn.secondary{background:#1c3028}.btn.danger{background:#593a30}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px}.tile{background:#1c3028d9;border-bottom:1px solid #b99b5a88;padding:11px}.tile strong{display:block;color:var(--gold);margin-bottom:4px}.tile.locked{opacity:.52}.tile .sub{font-size:11px}
+.result{padding:14px 16px;margin:8px 0;background:linear-gradient(100deg,#82673a55,#1b3028);border-left:3px solid var(--gold)}.result b{display:block;color:#ffe5a3;font-size:22px}.result small{color:var(--muted)}
+.region{background:linear-gradient(110deg,#263d32,#1b2c25);padding:14px;border:1px solid #927a4d66;margin:8px 0}.region h3{margin:0 0 5px;color:var(--gold)}.region p{margin:4px 0 10px;color:var(--muted);font-size:13px}
+.progress{height:7px;background:#0e1915;margin:8px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#8e713b,#f3d78e)}
+.overlay{position:fixed;inset:0;background:#08110edb;z-index:5;display:flex;align-items:center;justify-content:center;padding:18px}.modal{max-width:460px;width:100%;padding:24px;background:#263b32;border:1px solid var(--gold);box-shadow:0 20px 70px #000}.modal h2{color:var(--gold)}.modal p{line-height:1.7;color:#e7dfca}
+.toast{position:fixed;z-index:9;bottom:18px;left:50%;transform:translateX(-50%);background:#1b3028;border:1px solid var(--gold);padding:10px 15px;display:none;max-width:90%;text-align:center}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column}.resources{justify-content:flex-start}.nav{grid-template-columns:repeat(2,1fr)}.hero{min-height:190px;padding:22px 10px}.nav button{padding:11px 9px}}
 </style>
 </head>
 <body>
-<div class="scene">
- <div class="sky"></div>
- <div class="castle"><div class="tower main"><div class="roof"></div><div class="window"></div></div><div class="tower side left"><div class="roof"></div></div><div class="tower side right"><div class="roof"></div></div></div>
- <div class="crystal"></div><div class="crystal two"></div>
- <header class="topbar"><div class="brand">✦ 절대무한의 세계</div><div class="resources"><div class="resource">◈ 코인 <b id="coins">0</b></div><div class="resource">🎟 뽑기 티켓 <b id="tickets">0</b></div></div></header>
- <main class="content">
-  <section class="hero"><div class="eyebrow">THE FIRST GATE IS OPEN</div><h1>모험의 시작</h1><p>마법의 수정이 빛나는 대도시. 수많은 존재가 모이는 이곳에서 전설을 만들어 보세요.</p>
-   <div class="avatar" aria-label="대표 캐릭터"><div class="cape"></div><div class="body"></div><div class="head"></div><div class="hair"></div><div class="sword"></div></div>
-  </section>
-  <aside class="sidepanel"><h2>도시 광장</h2><p>첫 번째 프로토타입입니다. 지금은 홈 화면, 캐릭터 뽑기, 도감, 튜토리얼, 자동 저장을 먼저 체험할 수 있어요.</p>
-   <nav class="nav">
-    <button onclick="openPanel('gacha')">✧ 소환 광장 <small>캐릭터 1회 / 10회 뽑기</small></button>
-    <button onclick="openPanel('book')">▤ 캐릭터 도감 <small>50개 등급과 획득 상태 확인</small></button>
-    <button onclick="openPanel('help')">❖ 모험 안내서 <small>튜토리얼 다시 보기</small></button>
-    <button onclick="resetGame()">↻ 저장 데이터 초기화 <small>현재 브라우저의 프로토타입 데이터만 삭제</small></button>
-   </nav>
-  </aside>
- </main>
- <section class="panel" id="gacha"><div class="panel-inner"><div class="panel-head"><h2>소환 광장</h2><button class="close" onclick="closePanels()">닫기</button></div><p class="muted">캐릭터 소환은 무료 체험입니다. 실제 게임 서버나 유료 결제와 연결되어 있지 않습니다.</p><div class="actions"><button class="action" onclick="pull(1)">1회 소환</button><button class="action" onclick="pull(10)">10회 소환</button></div><div id="results"></div></div></section>
- <section class="panel" id="book"><div class="panel-inner"><div class="panel-head"><h2>캐릭터 도감 <span id="count" class="muted">0 / 50</span></h2><button class="close" onclick="closePanels()">닫기</button></div><div id="collection" class="collection"></div></div></section>
- <section class="panel" id="help"><div class="panel-inner"><div class="panel-head"><h2>모험 안내서</h2><button class="close" onclick="closePanels()">닫기</button></div><p>이 프로토타입에서는 소환 광장에서 캐릭터를 획득하고, 도감에서 획득 상태를 확인할 수 있어요.</p><p>획득한 캐릭터와 코인, 티켓은 이 브라우저에 자동 저장됩니다. 같은 기기와 브라우저에서 다시 열면 이어서 플레이할 수 있습니다.</p><p class="muted">온라인 계정 동기화, 실시간 멀티플레이, 3D 전투와 탐험은 아직 구현 전입니다.</p></div></section>
-</div>
-<div class="tutorial" id="tutorial"><div class="tutorialbox"><div class="eyebrow">WELCOME, ADVENTURER</div><h2>모험을 시작할 준비가 되었나요?</h2><p>도시 광장에서 캐릭터를 소환하고, 도감에서 내가 모은 존재들을 확인할 수 있습니다. 획득한 내용은 자동 저장됩니다.</p><button class="action" onclick="finishTutorial()">모험 시작하기</button></div></div>
+<div class="world">
+<header><div class="logo">✦ 절대무한의 세계</div><div class="resources"><div class="pill">◈ 코인 <b id="coins">0</b></div><div class="pill">🎟 티켓 <b id="tickets">0</b></div></div></header>
+<main>
+<section class="hero"><div><div class="kicker">THE INFINITE WORLD</div><h1>모험의 시작</h1><p>다섯 개의 미지의 땅을 탐험하고, 전설의 존재를 소환하고, 무한의 탑 정상에 도전하라.</p></div></section>
+<div class="stats"><div class="stat">누적 소환 <b id="pulls">0</b>회</div><div class="stat">도감 <b id="ownedCount">0 / 50</b></div><div class="stat">탑 최고층 <b id="bestFloor">0</b>층</div></div>
+<nav class="nav">
+<button onclick="show('summon')">✧ 소환 광장<small>1·10·100·1000회 소환</small></button>
+<button onclick="show('book')">▤ 존재의 도감<small>50개 등급과 확률 확인</small></button>
+<button onclick="show('explore')">⚔ 탐험<small>다섯 지역의 전투와 보상</small></button>
+<button onclick="show('tower')">♜ 무한의 탑<small>층을 돌파하고 보상 획득</small></button>
+<button onclick="show('guide')">❖ 모험 안내서<small>진행 방법과 해금 조건</small></button>
+<button onclick="resetGame()">↻ 새 게임 초기화<small>현재 브라우저 저장 데이터 초기화</small></button>
+</nav>
+<section id="summon" class="section"><h2>소환 광장</h2><p class="sub">누적 소환 횟수에 따라 다회 소환이 열립니다. 100회 소환할 때마다 티켓 1장을 받습니다. 티켓은 소환 1회에 사용할 수 있습니다.</p><div class="bar" id="summonButtons"></div><div class="sub" id="unlockInfo"></div><div id="summonResults"></div></section>
+<section id="book" class="section"><h2>존재의 도감 <span class="sub" id="bookCount"></span></h2><p class="sub">획득 여부와 각 등급의 기본 등장 확률을 확인할 수 있습니다.</p><div class="grid" id="bookGrid"></div></section>
+<section id="explore" class="section"><h2>미지의 다섯 지역</h2><p class="sub">지역을 선택해 전투를 진행하세요. 승리하면 코인을 얻고, 일정 확률로 소환 티켓을 얻습니다.</p><div id="regions"></div><div id="battleLog"></div></section>
+<section id="tower" class="section"><h2>무한의 탑</h2><p class="sub">한 층씩 도전합니다. 층이 올라갈수록 전투 난도가 높아지고 보상도 증가합니다.</p><div class="result"><b id="floorLabel">1층</b><small id="towerDesc">탑의 첫 번째 수호자가 기다리고 있습니다.</small></div><div class="bar"><button class="btn" onclick="towerBattle()">다음 층 도전</button></div><div id="towerLog"></div></section>
+<section id="guide" class="section"><h2>모험 안내서</h2><p>• 소환: 중복 획득 시 등급에 따라 코인을 얻습니다.</p><p>• 다회 소환: 10회는 누적 10회, 100회는 누적 100회, 1000회는 누적 1000회부터 사용할 수 있습니다.</p><p>• 티켓: 누적 소환 100회마다 1장 지급됩니다. 100회 단위 보상은 누적 기록을 기준으로 계산됩니다.</p><p>• 탐험: 지역 전투에서 승리하면 코인과 낮은 확률의 티켓을 얻습니다.</p><p>• 무한의 탑: 승리할 때마다 최고층 기록과 코인 보상이 갱신됩니다.</p><p class="sub">이 버전은 브라우저에 저장되는 싱글 플레이 프로토타입입니다. 온라인 계정 동기화와 실시간 멀티플레이는 포함되지 않습니다.</p></section>
+</main></div>
+<div class="overlay" id="tutorial"><div class="modal"><div class="kicker">WELCOME, ADVENTURER</div><h2>새로운 세계에 오신 것을 환영합니다</h2><p>소환으로 동료를 모으고, 미지의 지역을 탐험하고, 무한의 탑에 도전하세요. 이 업데이트는 새 게임으로 시작합니다.</p><button class="btn" onclick="finishTutorial()">모험 시작</button></div></div>
 <div class="toast" id="toast"></div>
 <script>
 const names=['일반','고급','희귀','특급','영웅','전설','신화','고대','신성','초월','불멸','천상','성좌','창조','절대','태초','혼돈','공허','차원','우주','시공','초신','전지','전능','무한','근원','초월신','유일','창세','절대창조주','심연','혈월','신의 유산','멸망','기적','불가침','영겁','절대자','초공간','전능자','윤회','초창조','영원','신의 영역','무극','궁극','초월창조','만물의 근원','신들의 왕','절대무한'];
-const subtitles=['잿빛의 파편','야성의 발톱','강철의 맹세','붉은 심판자','영웅의 화신','검은 군림자','서리의 파멸자','고대의 포식자','성역의 집행자','차원의 방랑왕','불멸의 지배자','천계의 수호왕','별의 계승자','창조의 집행신','절대 군림신','태초의 군주','혼돈의 폭군','공허의 포식신','차원의 절대군주','우주의 패왕','시간의 초월신','초신성의 폭군','전지의 절대자','전능의 군주','무한의 패왕','근원의 지배신','초월의 신왕','유일의 절대신','세계의 창세왕','절대 창조신','심연의 파괴왕','혈월의 지배신','신들의 유산왕','종말의 심판신','기적의 절대군주','불가침의 초월자','영겁의 지배신','절대자의 왕좌','초공간의 절대신','전능의 초월왕','윤회의 창조신','최초의 절대군림자','영원의 절대왕','신역의 패왕','무극의 지배신','궁극의 절대신','초월 창세신','만물의 근원신','신들의 황제','절대무한의 창조신'];
-const weights=[50,25,12,7,3,1.5,.8,.4,.15,.07,.03,.015,.008,.004,.002,.001,.0007,.0004,.0002,.0001,.00005,.00002,.00001,.000005,.000002,.000001,.0000005,.0000001,.00000001,.000000001,.0000000005,.0000000001,.00000000005,.00000000001,.000000000005,.000000000001,.0000000000005,.0000000000001,.00000000000005,.00000000000001,.000000000000005,.000000000000001,.0000000000000005,.0000000000000001,.00000000000000005,.00000000000000001,.000000000000000005,.000000000000000001,.0000000000000000005,.0000000000000000001];
-let state={coins:0,tickets:0,owned:[],pulls:0,tutorialDone:false};
-try{const saved=JSON.parse(localStorage.getItem('absoluteWorldSave'));if(saved)state={...state,...saved}}catch(e){}
-function save(){localStorage.setItem('absoluteWorldSave',JSON.stringify(state));update()}
-function update(){document.getElementById('coins').textContent=state.coins.toLocaleString();document.getElementById('tickets').textContent=state.tickets;document.getElementById('count').textContent=state.owned.length+' / 50';renderBook()}
-function weightedPick(){let total=weights.reduce((a,b)=>a+b,0),r=Math.random()*total;for(let i=0;i<weights.length;i++){r-=weights[i];if(r<=0)return i}return 0}
-function pull(n){let got=[];for(let i=0;i<n;i++){let id=weightedPick();got.push(id);if(!state.owned.includes(id))state.owned.push(id);else state.coins+=Math.pow(2,id)}state.pulls+=n;save();document.getElementById('results').innerHTML=got.map((id,i)=>`<div class="result"><div class="muted">${i+1}번째 소환 결과</div><div class="tier">${names[id]}</div><div>${subtitles[id]}</div><div class="muted">${state.owned.includes(id)?'도감에 기록됨':''}</div></div>`).join('');toast(n+'회 소환 완료!')}
-function renderBook(){document.getElementById('collection').innerHTML=names.map((name,i)=>`<div class="entry ${state.owned.includes(i)?'':'locked'}"><strong>${String(i+1).padStart(2,'0')} · ${name}</strong>${subtitles[i]}<br><span class="muted">${state.owned.includes(i)?'✓ 획득 완료':'미획득'}</span></div>`).join('')}
-function openPanel(id){closePanels();document.getElementById(id).classList.add('active');document.getElementById(id).scrollIntoView({behavior:'smooth',block:'nearest'})}
-function closePanels(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'))}
+const titles=['잿빛의 파편','야성의 발톱','강철의 맹세','붉은 심판자','영웅의 화신','검은 군림자','서리의 파멸자','고대의 포식자','성역의 집행자','차원의 방랑왕','불멸의 지배자','천계의 수호왕','별의 계승자','창조의 집행신','절대 군림신','태초의 군주','혼돈의 폭군','공허의 포식신','차원의 절대군주','우주의 패왕','시간의 초월신','초신성의 폭군','전지의 절대자','전능의 군주','무한의 패왕','근원의 지배신','초월의 신왕','유일의 절대신','세계의 창세왕','절대 창조신','심연의 파괴왕','혈월의 지배신','신들의 유산왕','종말의 심판신','기적의 절대군주','불가침의 초월자','영겁의 지배신','절대자의 왕좌','초공간의 절대신','전능의 초월왕','윤회의 창조신','최초의 절대군림자','영원의 절대왕','신역의 패왕','무극의 지배신','궁극의 절대신','초월 창세신','만물의 근원신','신들의 황제','절대무한의 창조신'];
+// 가중치를 합산해 실제 소환 확률로 정규화합니다.
+const weights=[500000,250000,120000,70000,30000,15000,8000,4000,1500,700,300,150,80,40,20,10,7,4,2,1,.5,.2,.1,.05,.02,.01,.005,.001,.0001,.00001,.000005,.000001,.0000005,.0000001,.00000005,.00000001,.000000005,.000000001,.0000000005,.0000000001,.00000000005,.00000000001,.000000000005,.000000000001,.0000000000005,.0000000000001,.00000000000005,.00000000000001,.000000000000005,.000000000000001];
+const regions=[['잊힌 초원','바람 정령과 떠도는 야수들이 나타나는 초원',1,35],['안개 숲','길을 잃은 고대 수호자가 잠든 숲',3,65],['수정 협곡','빛나는 수정 생명체가 지키는 협곡',6,110],['잿빛 화산','불꽃 정령과 화산의 거수가 사는 땅',10,180],['별무리 성역','별의 파편과 성역의 수호신이 머무는 곳',15,300]];
+const fresh=()=>({coins:0,tickets:0,owned:[],pulls:0,tutorialDone:false,bestFloor:0,regionWins:[0,0,0,0,0],lastResults:[]});
+let state=fresh();
+function save(){localStorage.setItem('absoluteInfiniteWorld_v4',JSON.stringify(state));render()}
+function load(){try{let s=JSON.parse(localStorage.getItem('absoluteInfiniteWorld_v4'));if(s&&Array.isArray(s.owned))state={...fresh(),...s}}catch(e){}}
+function fmt(n){return Math.floor(n).toLocaleString('ko-KR')}
+function render(){document.getElementById('coins').textContent=fmt(state.coins);document.getElementById('tickets').textContent=state.tickets;document.getElementById('pulls').textContent=fmt(state.pulls);document.getElementById('ownedCount').textContent=state.owned.length+' / 50';document.getElementById('bestFloor').textContent=state.bestFloor;document.getElementById('bookCount').textContent=state.owned.length+' / 50 획득';document.getElementById('floorLabel').textContent=(state.bestFloor+1)+'층';document.getElementById('towerDesc').textContent='현재 도전 가능한 층입니다. 수호자를 물리치면 다음 층이 열립니다.';renderBook();renderRegions();renderSummonButtons()}
+function probability(i){return weights[i]/weights.reduce((a,b)=>a+b,0)*100}
+function pick(){let total=weights.reduce((a,b)=>a+b,0),r=Math.random()*total;for(let i=0;i<weights.length;i++){r-=weights[i];if(r<=0)return i}return 49}
+function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
+function toast(msg){let e=document.getElementById('toast');e.textContent=msg;e.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>e.style.display='none',2300)}
+function renderSummonButtons(){let options=[1,10,100,1000],el=document.getElementById('summonButtons');el.innerHTML='';options.forEach(n=>{let unlocked=n===1||state.pulls>=n;let b=document.createElement('button');b.className='btn';b.textContent=n+'회 소환'+(unlocked?'':' 🔒');b.disabled=!unlocked;b.onclick=()=>summon(n,false);el.appendChild(b)});document.getElementById('unlockInfo').textContent='10회: 누적 10회 · 100회: 누적 100회 · 1000회: 누적 1000회'}
+function summon(n,useTicket){if(useTicket){if(state.tickets<1)return toast('티켓이 부족합니다.');state.tickets--}let gainedTickets=0,got=[];for(let k=0;k<n;k++){let id=pick();got.push(id);if(!state.owned.includes(id))state.owned.push(id);else state.coins+=Math.max(1,Math.floor(Math.pow(1.7,Math.min(id,30))));}let before=Math.floor(state.pulls/100);state.pulls+=n;let after=Math.floor(state.pulls/100);gainedTickets=after-before;state.tickets+=gainedTickets;save();document.getElementById('summonResults').innerHTML='<div class="result"><b>'+n+'회 소환 완료</b><small>새로 획득 '+got.filter((x,i)=>got.indexOf(x)===i).length+'종 · 중복 보상 코인 지급'+(gainedTickets?' · 티켓 '+gainedTickets+'장 획득':'')+'</small></div>'+got.map((id,i)=>'<div class="result"><small>'+(i+1)+'번째 결과</small><b>'+names[id]+'</b><small>'+titles[id]+' · 기본 확률 '+probability(id).toExponential(3)+'%</small></div>').join('');toast(n+'회 소환을 완료했습니다!')}
+function renderBook(){let el=document.getElementById('bookGrid');if(!el)return;el.innerHTML=names.map((n,i)=>'<div class="tile '+(state.owned.includes(i)?'':'locked')+'"><strong>'+String(i+1).padStart(2,'0')+' · '+n+'</strong>'+titles[i]+'<div class="sub">'+(state.owned.includes(i)?'✓ 획득 완료':'미획득')+'<br>확률 '+probability(i).toExponential(3)+'%</div></div>').join('')}
+function renderRegions(){let el=document.getElementById('regions');if(!el)return;el.innerHTML=regions.map((r,i)=>'<div class="region"><h3>'+r[0]+'</h3><p>'+r[1]+'<br>권장 전투력 '+r[2]+' · 승리 보상 '+r[3]+' 코인</p><div class="sub">승리 기록 '+state.regionWins[i]+'회</div><button class="btn" onclick="fightRegion('+i+')">탐험 출발</button></div>').join('')}
+function power(){return Math.max(1,state.owned.length*2+Math.floor(state.pulls/15)+1)}
+function fightRegion(i){let r=regions[i],p=power(),enemy=r[2]+Math.floor(Math.random()*r[2]*.8)+1,win=p>=enemy||Math.random()<Math.min(.85,.25+p/(enemy*2));if(win){state.coins+=r[3];state.regionWins[i]++;let ticket=Math.random()<.08;if(ticket)state.tickets++;save();document.getElementById('battleLog').innerHTML='<div class="result"><b>승리! '+r[0]+' 탐험 성공</b><small>코인 +'+r[3]+(ticket?' · 티켓 +1':'')+' · 나의 전투력 '+p+' / 적 전투력 '+enemy+'</small></div>'}else{save();document.getElementById('battleLog').innerHTML='<div class="result"><b>아쉽게 패배했습니다</b><small>전투력 '+p+' / 적 전투력 '+enemy+' · 동료를 더 모아 다시 도전하세요.</small></div>'}}
+function towerBattle(){let floor=state.bestFloor+1,p=power()+Math.floor(state.bestFloor/3),enemy=floor*3+Math.floor(Math.random()*floor*1.5),win=p>=enemy||Math.random()<Math.min(.8,.2+p/(enemy*2));if(win){let reward=20+floor*12;state.coins+=reward;state.bestFloor=floor;save();document.getElementById('towerLog').innerHTML='<div class="result"><b>'+floor+'층 돌파!</b><small>코인 +'+reward+' · 다음 층이 열렸습니다.</small></div>'}else{save();document.getElementById('towerLog').innerHTML='<div class="result"><b>'+floor+'층 도전 실패</b><small>동료를 더 모으거나 탐험으로 성장한 뒤 다시 도전하세요.</small></div>'}}
 function finishTutorial(){state.tutorialDone=true;save();document.getElementById('tutorial').style.display='none'}
-function resetGame(){if(confirm('이 브라우저에 저장된 프로토타입 데이터를 모두 초기화할까요?')){localStorage.removeItem('absoluteWorldSave');state={coins:0,tickets:0,owned:[],pulls:0,tutorialDone:true};save();toast('저장 데이터가 초기화됐습니다.')}}
-function toast(msg){let el=document.getElementById('toast');el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',2200)}
-update();if(state.tutorialDone)document.getElementById('tutorial').style.display='none';
+function resetGame(){if(confirm('정말 새 게임으로 초기화할까요? 코인, 티켓, 소환 기록, 도감, 탐험, 탑 진행도가 모두 초기화됩니다.')){state=fresh();save();document.getElementById('summonResults').innerHTML='';document.getElementById('battleLog').innerHTML='';document.getElementById('towerLog').innerHTML='';document.getElementById('tutorial').style.display='flex';toast('새 게임으로 초기화했습니다.')}}
+load();render();if(state.tutorialDone)document.getElementById('tutorial').style.display='none';
 </script>
-</body></html>
+</body>
+</html>
