@@ -2,9 +2,37 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171d19"><title>절대무한의 세계</title>
 <style>
 :root{color-scheme:dark;--bg:#171d19;--panel:#222b24;--line:#59664f;--gold:#e8c77c;--text:#f5f0df;--muted:#b7b9a8;--green:#9eb58b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#45513b 0,#222b24 45%,var(--bg) 80%);color:var(--text);font-family:system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;min-height:100vh}.wrap{width:min(920px,100%);margin:auto;padding:18px 14px 60px}.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 2px 10px;background:rgba(23,29,25,.97);backdrop-filter:blur(12px);margin:0 -14px;padding-left:16px;padding-right:16px}.brand{font-weight:900;letter-spacing:.04em;color:var(--gold);font-size:20px}.wallet{display:flex;gap:8px;flex-wrap:wrap}.wallet span{background:#101611;border:1px solid var(--line);padding:7px 10px;font-size:13px}.hero{text-align:center;padding:30px 10px 22px}.eyebrow{font-size:11px;letter-spacing:.25em;color:var(--green)}h1{font-size:clamp(28px,7vw,44px);margin:8px 0;color:var(--gold)}.hero p{margin:0;color:var(--muted);font-size:13px}.section{border-top:1px solid var(--line);padding:20px 0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.section h2{font-size:19px;margin:0;color:var(--gold)}.sub,.notice{color:var(--muted);font-size:12px;line-height:1.7}.latest{border:1px solid #756642;background:linear-gradient(120deg,#302c20,#252b22);padding:10px 14px;margin:12px 0 16px;text-align:center}.latest small{color:var(--muted);font-size:11px}.latest strong{display:block;font-size:15px;margin:4px 0;color:var(--gold)}.pulls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.btn{border:1px solid var(--line);background:#354234;color:var(--text);padding:12px 8px;font-weight:750;font-size:14px;cursor:pointer}.btn.primary{background:#806a38;border-color:#d6b76b;color:#fff7df}.btn:disabled{opacity:.35;cursor:not-allowed}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stat{background:#101611;border:1px solid #3e4a3d;padding:10px;font-size:12px}.stat b{display:block;color:var(--gold);font-size:15px;margin-bottom:4px}.progress{height:6px;background:#101611;margin:7px 0 12px}.progress i{display:block;height:100%;background:var(--gold)}.result-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px}.result-list .entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 8px;background:#202820;border:1px solid #465344;padding:8px 10px;font-size:13px;min-width:0}.result-list .entry strong{display:block;color:var(--gold);font-size:14px;margin:0;min-width:0;overflow-wrap:anywhere}.result-list .entry .count{font-size:17px;font-weight:900;color:var(--text);white-space:nowrap}.result-list .entry small{grid-column:1/-1;color:var(--muted);font-size:11px;line-height:1.4}.entry{background:#202820;border:1px solid #465344;padding:12px;font-size:15px}.entry strong{display:block;color:var(--gold);font-size:17px;margin-bottom:5px}.entry small{color:var(--muted);font-size:12px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tab{background:transparent;border:1px solid var(--line);color:var(--text);padding:8px 12px;cursor:pointer}.tab.active{background:#796438;border-color:var(--gold)}.book{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.locked{opacity:.7}.sell-row{display:grid;grid-template-columns:28px minmax(0,1fr) 82px 110px;gap:8px;align-items:center;background:#202820;border:1px solid #465344;padding:10px;margin:7px 0;font-size:12px}.sell-row input[type=number]{width:100%;min-width:0;background:#111811;color:white;border:1px solid var(--line);padding:8px}.sell-row input[type=checkbox]{width:18px;height:18px;accent-color:#d6b76b}.sell-row b{color:var(--gold)}.shop-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.shop-actions .btn{flex:1}.luck-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.luck-stat{background:#101611;border:1px solid #59664f;padding:10px;font-size:12px}.luck-stat b{display:block;color:var(--gold);font-size:15px;margin-top:4px}.luck-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.luck-actions .btn{flex:1;min-width:150px}.ticket-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #465344;padding:12px 2px;font-size:13px}.reset{background:transparent;border:1px solid #76584d;color:#d9a18a;padding:8px 10px;font-size:12px}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#f2e6c7;color:#20251e;padding:11px 16px;font-weight:700;display:none;z-index:5;max-width:90%;text-align:center}@media(max-width:520px){.top{align-items:center;flex-direction:row;gap:6px;padding-top:8px;padding-bottom:8px}.brand{font-size:16px}.wallet{gap:5px;flex-wrap:nowrap}.wallet span{padding:6px 7px;font-size:11px;white-space:nowrap}.pulls{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr}.book,.result-list{grid-template-columns:1fr}.sell-row{grid-template-columns:24px minmax(0,1fr) 66px 82px;gap:5px;padding:8px 5px}.sell-row div{font-size:11px}.hero{padding-top:22px}}
+
+#explore{padding-top:18px}
+.world-frame{position:relative;border:1px solid #78845e;background:#18251d;overflow:hidden;box-shadow:0 12px 32px #0008}
+#worldCanvas{display:block;width:100%;height:auto;touch-action:none}
+.world-hud{position:absolute;left:10px;top:10px;background:#101a13d9;border:1px solid #82906a;padding:7px 10px;font-size:12px;color:#f5f0df;pointer-events:none}
+.world-hud b{color:#e8c77c}
+.world-controls{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,46px);gap:5px;justify-content:center;margin:12px auto}
+.world-controls button{border:1px solid #a6ad7b;background:#354b35;color:#fff2cc;font-size:21px;font-weight:900;touch-action:none;user-select:none}
+.world-controls button:active{background:#927640}
+.world-controls .up{grid-column:2;grid-row:1}.world-controls .left{grid-column:1;grid-row:2}.world-controls .down{grid-column:2;grid-row:2}.world-controls .right{grid-column:3;grid-row:2}
+.world-help{text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+@media(min-width:700px){.world-controls{display:none}}
 </style></head><body><div class="wrap">
 <header class="top"><div class="brand">절대무한의 세계</div><div class="wallet"><span>보유 코인 <b id="coins">0</b></span><span>보유 티켓 <b id="tickets">0</b></span></div></header>
 <section class="hero"><div class="eyebrow">THE WORLD BEGINS ANEW</div><h1>절대무한의 세계</h1><p>운명을 뽑고, 50개의 등급을 수집하라.</p></section>
+
+<section class="section" id="explore">
+ <div class="section-head"><h2>탐험</h2><span class="sub">이동 전용 · 전투 없음</span></div>
+ <div class="world-frame">
+  <canvas id="worldCanvas" width="960" height="560" aria-label="판타지 세계 탐험 맵"></canvas>
+  <div class="world-hud">지역: <b id="worldRegion">잊힌 초원</b></div>
+ </div>
+ <div class="world-controls" aria-label="이동 조작">
+  <button class="up" data-dir="up" aria-label="위로 이동">▲</button>
+  <button class="left" data-dir="left" aria-label="왼쪽 이동">◀</button>
+  <button class="down" data-dir="down" aria-label="아래로 이동">▼</button>
+  <button class="right" data-dir="right" aria-label="오른쪽 이동">▶</button>
+ </div>
+ <p class="world-help">화면의 방향키를 누르거나 키보드 방향키 / WASD로 이동하세요.<br>캐릭터를 따라 카메라가 움직입니다. 이곳에는 전투 기능이 없습니다.</p>
+</section>
+
 <section class="section" id="gacha"><div class="section-head"><h2>소환</h2><span class="sub">무료 단일 뽑기 · 티켓 다회 뽑기</span></div>
 <div id="results"></div><div class="latest"><small>가장 마지막에 새로 획득한 등급</small><strong id="latest">아직 획득한 등급이 없습니다.</strong><small id="latestSub">첫 소환을 시작해 보세요.</small></div>
 <div class="pulls"><button class="btn primary" onclick="singlePull()">1회 뽑기</button><button class="btn" id="b10" onclick="ticketPull(10)" disabled>10회 뽑기 · 티켓 0장</button><button class="btn" id="b100" onclick="ticketPull(100)" disabled>100회 뽑기 · 티켓 0장</button><button class="btn" id="b1000" onclick="ticketPull(1000)" disabled>1,000회 뽑기 · 티켓 0장</button></div>
@@ -65,5 +93,89 @@ function sellSelected(){let earned=0,sold=0;for(let i=0;i<50;i++){if(!saleSelect
 function sellAllDuplicates(){let earned=0,sold=0;for(let i=0;i<50;i++){const q=Math.max(0,state.owned[i]-1);if(q){state.owned[i]-=q;sold+=q;earned+=q*price(i)}}if(!sold)return toast('판매할 중복 등급이 없습니다.');saleQty={};saleSelected={};state.coins+=earned;save();toast('중복 '+fmt(sold)+'개 모두 판매 · '+fmt(earned)+'코인 획득')}
 function buyTicket(n,c){if(state.coins<c)return toast('코인이 부족합니다.');state.coins-=c;state.tickets[n]++;state.purchasedTickets[n]=(state.purchasedTickets[n]||0)+1;save();toast(fmt(n)+'회 티켓 구매 완료! 사용 시 '+fmt(n+Math.floor(n*0.1))+'회 뽑기')}
 function resetGame(){if(!confirm('게임을 처음부터 다시 시작할까요? 코인, 티켓, 획득 등급, 도감, 누적 뽑기와 행운 강화 단계가 모두 초기화됩니다.'))return;state={coins:0,tickets:{10:0,100:0,1000:0},purchasedTickets:{10:0,100:0,1000:0},owned:Array(50).fill(0),pulls:0,progress:{100:0,1000:0,10000:0},latest:null,luckLevel:0};saleQty={};saleSelected={};document.getElementById('results').innerHTML='';save();toast('새 게임으로 초기화했습니다.')}
+
+// 이동 전용 판타지 탐험 맵
+(()=>{
+ const canvas=document.getElementById('worldCanvas'),ctx=canvas.getContext('2d');
+ const W=960,H=560, held=new Set();
+ const player={x:1120,y:900};
+ const keys={ArrowUp:'up',w:'up',W:'up',ArrowDown:'down',s:'down',S:'down',ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'};
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const project=(x,y)=>({x:(x-y)*.72,y:(x+y)*.36});
+ const trees=[];
+ for(let y=120;y<1900;y+=115)for(let x=100;x<2200;x+=135){
+   const n=Math.sin(x*12.3+y*4.7)*4378%1;
+   if(Math.abs(n)>.37)trees.push({x:x+(n*35),y:y+((Math.cos(x+y)*20)),r:17+Math.abs(n)*10});
+ }
+ const rocks=[{x:420,y:340},{x:560,y:480},{x:1760,y:420},{x:1930,y:530},{x:380,y:1500},{x:1750,y:1510},{x:1050,y:300},{x:1240,y:1600}];
+ const regions=[
+  {name:'잊힌 초원',x:1120,y:900},{name:'안개 숲',x:380,y:430},
+  {name:'수정 협곡',x:1800,y:520},{name:'잿빛 화산',x:430,y:1530},{name:'별무리 성역',x:1800,y:1510}
+ ];
+ let last=0;
+ function path(points,color,width){ctx.beginPath();points.forEach((p,i)=>{const q=project(p[0],p[1]);const sx=q.x-cam.x+W/2,sy=q.y-cam.y+H/2;i?ctx.lineTo(sx,sy):ctx.moveTo(sx,sy)});ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.stroke()}
+ let cam={x:0,y:0};
+ function poly(points,fill,stroke){ctx.beginPath();points.forEach((p,i)=>{const q=project(p[0],p[1]);const sx=q.x-cam.x+W/2,sy=q.y-cam.y+H/2;i?ctx.lineTo(sx,sy):ctx.moveTo(sx,sy)});ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
+ function ellipse(x,y,rx,ry,color){const q=project(x,y);ctx.beginPath();ctx.ellipse(q.x-cam.x+W/2,q.y-cam.y+H/2,rx,ry,0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()}
+ function drawTree(t){
+   const q=project(t.x,t.y),x=q.x-cam.x+W/2,y=q.y-cam.y+H/2;
+   if(x<-60||x>W+60||y<-80||y>H+60)return;
+   ellipse(t.x,t.y+13,t.r*.85,t.r*.36,'#182719');
+   ctx.fillStyle='#694b30';ctx.fillRect(x-4,y-4,8,22);
+   ctx.fillStyle='#244d31';ctx.beginPath();ctx.moveTo(x,y-t.r*2.1);ctx.lineTo(x-t.r,y+3);ctx.lineTo(x+t.r,y+3);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#3d7544';ctx.beginPath();ctx.moveTo(x,y-t.r*1.65);ctx.lineTo(x-t.r*.72,y-t.r*.05);ctx.lineTo(x+t.r*.72,y-t.r*.05);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#6e9b58';ctx.beginPath();ctx.arc(x-t.r*.22,y-t.r*.8,t.r*.18,0,Math.PI*2);ctx.fill();
+ }
+ function draw(){
+   cam=project(player.x,player.y);
+   ctx.clearRect(0,0,W,H);
+   const grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#9bbd86');grad.addColorStop(1,'#547b4a');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+   // rolling meadow tiles
+   for(let y=-400;y<=2400;y+=180)for(let x=-400;x<=2600;x+=180){
+    const tone=(Math.sin(x*.018+y*.013)+Math.cos(y*.021-x*.009));
+    poly([[x,y],[x+180,y],[x+180,y+180],[x,y+180]],tone>.4?'#78a85d':tone<-.7?'#63934f':'#6f9f56');
+   }
+   // river and winding trail
+   path([[-100,760],[280,680],[560,790],[850,720],[1100,850],[1390,780],[1700,900],[2200,820]],'#3e8d9b',38);
+   path([[-100,748],[280,668],[560,778],[850,708],[1100,838],[1390,768],[1700,888],[2200,808]],'#8cc6c0',5);
+   path([[100,1150],[390,1080],[650,980],[900,930],[1120,900],[1360,1030],[1600,1180],[1900,1300]],'#c6ad78',24);
+   path([[100,1150],[390,1080],[650,980],[900,930],[1120,900],[1360,1030],[1600,1180],[1900,1300]],'#e1ce9a',5);
+   // distant mountains
+   for(let i=0;i<9;i++){let x=180+i*235,y=170+(i%3)*60;poly([[x-130,y+90],[x,y-190],[x+145,y+95]],'#687d70','#4e665b');poly([[x-48,y-5],[x,y-190],[x+55,y-8],[x+15,y+12],[x,y-18]],'#d2d9c2')}
+   // region features
+   // crystal outcrops
+   for(let i=0;i<7;i++){let x=1660+(i%3)*95,y=300+Math.floor(i/3)*110;let q=project(x,y),sx=q.x-cam.x+W/2,sy=q.y-cam.y+H/2;ctx.fillStyle='#70d5d2';ctx.beginPath();ctx.moveTo(sx,sy-42);ctx.lineTo(sx+18,sy+5);ctx.lineTo(sx,sy+19);ctx.lineTo(sx-13,sy+5);ctx.closePath();ctx.fill();ctx.fillStyle='#c2ffff';ctx.fillRect(sx-2,sy-28,4,29)}
+   // volcano silhouette
+   poly([[170,1430],[300,1120],[470,1380],[590,1190],[760,1510],[760,1840],[170,1840]],'#67544a','#4c4038');
+   poly([[270,1255],[300,1120],[370,1260],[330,1240],[300,1260]],'#c3a18a');
+   // sanctuary
+   for(let i=0;i<3;i++){let x=1740+i*95,y=1430+(i%2)*65;poly([[x-35,y+45],[x,y-55],[x+35,y+45]],'#b6c4a0','#e4dfbd');poly([[x-20,y+34],[x,y-20],[x+20,y+34]],'#7c9c83')}
+   // trees sorted by depth
+   trees.slice().sort((a,b)=>(a.x+a.y)-(b.x+b.y)).forEach(drawTree);
+   rocks.forEach(r=>{ellipse(r.x,r.y,18,10,'#45574a');ellipse(r.x-3,r.y-5,12,8,'#9b9f89')});
+   // player
+   const pp=project(player.x,player.y),px=pp.x-cam.x+W/2,py=pp.y-cam.y+H/2;
+   ellipse(player.x,player.y+13,16,7,'#263326');
+   ctx.fillStyle='#d6b77b';ctx.beginPath();ctx.arc(px,py-22,9,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#345b9a';ctx.fillRect(px-9,py-14,18,23);
+   ctx.fillStyle='#e8d6ad';ctx.fillRect(px-8,py+7,6,12);ctx.fillRect(px+2,py+7,6,12);
+   ctx.fillStyle='#60452d';ctx.fillRect(px-10,py-28,20,6);
+   // small direction marker
+   ctx.fillStyle='#f7e6a8';ctx.beginPath();ctx.arc(px,py-42,3,0,Math.PI*2);ctx.fill();
+   const nearest=regions.reduce((a,b)=>Math.hypot(player.x-b.x,player.y-b.y)<Math.hypot(player.x-a.x,player.y-a.y)?b:a);
+   document.getElementById('worldRegion').textContent=nearest.name;
+ }
+ function step(ts){const dt=Math.min((ts-last)/16.67||1,2);last=ts;let dx=0,dy=0;if(held.has('left'))dx--;if(held.has('right'))dx++;if(held.has('up'))dy--;if(held.has('down'))dy++;if(dx&&dy){dx*=.707;dy*=.707}player.x=clamp(player.x+dx*5.2*dt,70,2150);player.y=clamp(player.y+dy*5.2*dt,70,1830);draw();requestAnimationFrame(step)}
+ window.addEventListener('keydown',e=>{const d=keys[e.key];if(d){held.add(d);e.preventDefault()}});
+ window.addEventListener('keyup',e=>{const d=keys[e.key];if(d)held.delete(d)});
+ window.addEventListener('blur',()=>held.clear());
+ document.querySelectorAll('.world-controls button').forEach(b=>{
+   const d=b.dataset.dir;
+   b.addEventListener('pointerdown',e=>{e.preventDefault();held.add(d);b.setPointerCapture(e.pointerId)});
+   ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>held.delete(d)));
+ });
+ requestAnimationFrame(step);
+})();
+
 render();
 </script></body></html>
