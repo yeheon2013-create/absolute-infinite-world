@@ -9,7 +9,7 @@
 .world-hud{position:absolute;left:10px;top:10px;background:#101a13d9;border:1px solid #82906a;padding:7px 10px;font-size:12px;color:#f5f0df;pointer-events:none}
 .world-hud b{color:#e8c77c}
 .world-controls{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,46px);gap:5px;justify-content:center;margin:12px auto}
-.world-controls button{border:1px solid #a6ad7b;background:#354b35;color:#fff2cc;font-size:21px;font-weight:900;touch-action:none;user-select:none}
+.world-controls button{border:1px solid #a6ad7b;background:#354b35;color:#fff2cc;font-size:21px;font-weight:900;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;position:relative;z-index:2;min-width:52px;min-height:46px}
 .world-controls button:active{background:#927640}
 .world-controls .up{grid-column:2;grid-row:1}.world-controls .left{grid-column:1;grid-row:2}.world-controls .down{grid-column:2;grid-row:2}.world-controls .right{grid-column:3;grid-row:2}
 .world-help{text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
@@ -169,10 +169,30 @@ function resetGame(){if(!confirm('게임을 처음부터 다시 시작할까요?
  window.addEventListener('keydown',e=>{const d=keys[e.key];if(d){held.add(d);e.preventDefault()}});
  window.addEventListener('keyup',e=>{const d=keys[e.key];if(d)held.delete(d)});
  window.addEventListener('blur',()=>held.clear());
- document.querySelectorAll('.world-controls button').forEach(b=>{
+ const directionButtons=[...document.querySelectorAll('.world-controls button')];
+ directionButtons.forEach(b=>{
    const d=b.dataset.dir;
-   b.addEventListener('pointerdown',e=>{e.preventDefault();held.add(d);b.setPointerCapture(e.pointerId)});
-   ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>held.delete(d)));
+   // iPhone Safari: keep movement active while the finger is held down.
+   b.addEventListener('pointerdown',e=>{
+     e.preventDefault();
+     held.add(d);
+   });
+   b.addEventListener('contextmenu',e=>e.preventDefault());
+ });
+ // Release even if the finger slides off the button before lifting.
+ ['pointerup','pointercancel','blur'].forEach(ev=>{
+   window.addEventListener(ev,()=>held.clear());
+ });
+ // Fallback for browsers where touch events are delivered without pointer events.
+ directionButtons.forEach(b=>{
+   const d=b.dataset.dir;
+   b.addEventListener('touchstart',e=>{
+     e.preventDefault();
+     held.add(d);
+   },{passive:false});
+   ['touchend','touchcancel'].forEach(ev=>{
+     b.addEventListener(ev,()=>held.delete(d),{passive:true});
+   });
  });
  requestAnimationFrame(step);
 })();
