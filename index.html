@@ -1,78 +1,88 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>AETHERNIA - 3D 테스트</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#17251e">
+<title>AETHERNIA 2D RPG 테스트 v2</title>
 <style>
-*{box-sizing:border-box}
-#rotate{display:none;position:fixed;inset:0;z-index:10;background:#101827;color:white;align-items:center;justify-content:center;text-align:center;padding:28px;font-size:20px;font-weight:700}
-@media (orientation:portrait){#rotate{display:flex}#hud,#help,#stick,#attack{display:none}}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101827;font-family:system-ui,sans-serif;touch-action:none}
-#hud{position:fixed;top:12px;left:12px;color:#fff;background:#142238cc;padding:10px 14px;border:1px solid #7893b6;border-radius:12px;font-size:14px}
-#help{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);color:#fff;background:#142238cc;padding:9px 13px;border-radius:12px;font-size:12px;white-space:nowrap}
-#stick{position:fixed;left:22px;bottom:25px;width:112px;height:112px;border-radius:50%;background:#ffffff25;border:2px solid #ffffff80;touch-action:none}
-#nub{position:absolute;left:31px;top:31px;width:46px;height:46px;border-radius:50%;background:#dceaffcc}
-#attack{position:fixed;right:25px;bottom:32px;width:78px;height:78px;border-radius:50%;border:2px solid #fff;background:#9b5de5cc;color:white;font-weight:700;font-size:15px}
-</style>
-</head>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#14231d;color:#f4f0df;font-family:system-ui,-apple-system,sans-serif;touch-action:none}
+#app{position:fixed;inset:0;background:#243b35;overflow:hidden}#game{width:100%;height:100%;display:block}
+#topbar{position:absolute;left:10px;right:10px;top:8px;display:flex;align-items:center;gap:7px;pointer-events:none}
+.brand,.stat,.nav button,.panel{background:#14231eea;border:1px solid #9aab83;border-radius:9px;color:#f5f0df;box-shadow:0 2px 8px #0005}
+.brand{padding:7px 11px;font-weight:900;letter-spacing:2px;font-size:13px}.stat{padding:7px 10px;font-size:12px;white-space:nowrap}
+.nav{display:flex;gap:5px;margin-left:auto;pointer-events:auto}.nav button{padding:8px 11px;font-weight:700;font-size:12px}
+.nav button.active{background:#c7a65b;color:#172019;border-color:#f3dda0}
+#quest{position:absolute;left:10px;top:54px;width:min(245px,30vw);padding:9px 11px;font-size:12px;pointer-events:none}
+#quest b{color:#f0d38b}#toast{position:absolute;top:17%;left:50%;transform:translateX(-50%);display:none;background:#101b17ed;padding:9px 15px;border:1px solid #d2c18e;border-radius:20px;font-size:13px;z-index:20}
+#controls{position:absolute;inset:auto 12px 12px 12px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
+#stick{width:112px;height:112px;border-radius:50%;background:#d9e5d233;border:2px solid #e5e7d988;position:relative;pointer-events:auto;touch-action:none}
+#nub{position:absolute;width:46px;height:46px;border-radius:50%;background:#e5e7d9aa;border:2px solid #fff;left:31px;top:31px}
+.actions{display:flex;gap:9px;pointer-events:auto}.act{width:64px;height:64px;border-radius:50%;border:2px solid #e8d7a0;background:#754c35eF;color:white;font-weight:900;font-size:12px;touch-action:none}.act.skill{background:#315e89ed;border-color:#a9d8ff}.act.dodge{background:#426b4c}
+#portrait{position:absolute;inset:0;background:#08120fdd;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:30;font-weight:800}
+#modal{position:absolute;inset:0;background:#07110edb;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.card{width:min(720px,96vw);max-height:90vh;overflow:auto;background:#172a24;border:1px solid #9aab83;border-radius:16px;padding:17px;box-shadow:0 10px 40px #0009}
+h1{margin:0;font-size:25px;letter-spacing:3px}h2{font-size:18px;margin:0 0 10px}p{font-size:13px;color:#d5dec9;line-height:1.5}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tabs button,.primary,.secondary{border:1px solid #9aab83;border-radius:9px;padding:9px 12px;background:#294238;color:#fff;font-weight:750}.primary{background:#c7a65b;color:#172019;border:0}.secondary{background:#314c40}
+#content{margin-top:10px}.roster{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.char{background:#263e34;border:1px solid #758a70;border-radius:9px;color:white;padding:8px 4px;font-size:12px}.char.sel{outline:2px solid #e8d7a0;background:#425c43}.char small{color:#d4d9c9}
+.item{border:1px solid #627a68;border-radius:9px;padding:9px;margin:6px 0;background:#21382e;font-size:13px}.muted{color:#b7c4b3;font-size:11px}.bar{height:7px;background:#0d1914;border-radius:8px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:#80c887}
+@media(orientation:portrait){#portrait{display:flex}#app{filter:brightness(.65)}}
+@media(max-height:430px){.brand,.stat{padding:5px 8px}.nav button{padding:6px 8px}.act{width:57px;height:57px}#stick{width:98px;height:98px}#nub{left:25px;top:25px}}
+</style></head>
 <body>
-<div id="hud"><b>AETHERNIA</b><br>3D 세계 테스트<br><span id="status">탐험 준비 완료</span></div>
-<div id="stick"><div id="nub"></div></div>
-<button id="attack">공격</button>
-<div id="help">왼쪽 조이스틱으로 이동 · 오른쪽 공격 버튼</div>
-<div id="rotate">AETHERNIA<br><br>화면을 가로로 돌려 주세요.</div>
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x9bc7df);
-scene.fog = new THREE.Fog(0x9bc7df, 18, 65);
-const camera = new THREE.PerspectiveCamera(65, innerWidth/innerHeight, .1, 150);
-const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled = true;
-document.body.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xeaf6ff,0x53633c,2));
-const sun = new THREE.DirectionalLight(0xffffff,2.2); sun.position.set(-8,14,7); sun.castShadow=true; scene.add(sun);
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(140,140),new THREE.MeshStandardMaterial({color:0x557d48,roughness:1}));
-ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
-const grid = new THREE.GridHelper(140,70,0x78956b,0x78956b); grid.position.y=.015; scene.add(grid);
-function tree(x,z,s=1){
- const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.16*s,.22*s,1.5*s,7),new THREE.MeshStandardMaterial({color:0x67452d}));
- trunk.position.set(x,.75*s,z); trunk.castShadow=true; scene.add(trunk);
- const crown=new THREE.Mesh(new THREE.ConeGeometry(.9*s,2.2*s,8),new THREE.MeshStandardMaterial({color:0x245b3b}));
- crown.position.set(x,2.35*s,z); crown.castShadow=true; scene.add(crown);
+<div id="app">
+<canvas id="game"></canvas>
+<div id="topbar"><div class="brand">AETHERNIA</div><div class="stat" id="gold">금화 1,000</div><div class="stat" id="playerstat">Lv.1 · HP 100</div>
+<div class="nav"><button data-page="world" class="active">필드</button><button data-page="summon">소환</button><button data-page="codex">도감</button><button data-page="quest">임무</button><button data-page="gear">장비</button></div></div>
+<div id="quest" class="panel"><b>현재 임무</b><div id="questline">필드 몬스터 3마리 처치하기</div><div class="bar"><i id="questbar" style="width:0%"></i></div></div>
+<div id="controls"><div id="stick"><div id="nub"></div></div><div class="actions"><button class="act dodge" id="dodge">회피</button><button class="act skill" id="skill">스킬</button><button class="act" id="attack">공격</button></div></div>
+<div id="toast"></div><div id="modal"><div class="card"><h1>AETHERNIA</h1><div class="muted">2D MOBILE RPG · TEST BUILD 0.2</div><p>캐릭터를 선택해 필드 전투를 시작해. 이 버전은 가로 화면에 맞춰 제작했어.</p><div class="row"><b>출전 캐릭터</b><span class="muted">한 명만 직접 조작</span></div><div id="startroster" class="roster"></div><p class="muted">테스트용 임시 캐릭터 12명 · 추후 기획한 100명 전체와 상세 스킬을 반영</p><button class="primary" id="start">모험 시작</button></div></div>
+<div id="portrait">가로 화면으로 돌려 주세요<br><span class="muted">AETHERNIA는 가로 모드 전용으로 설계되었습니다.</span></div>
+</div>
+<script>
+const cv=document.getElementById('game'),ctx=cv.getContext('2d');let W=innerWidth,H=innerHeight,dpr=1;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener('resize',resize);resize();
+const chars=[
+['레온','기사','#d9d6b7',120,18,'검기'],['카이론','용기사','#bd7651',105,23,'화염 강타'],['바르칸','수호자','#8399a5',160,14,'철벽 충격'],['라그나','맹수전사','#c59a58',115,20,'포효'],
+['아르덴','마도검사','#8e9bd1',95,25,'마력 폭발'],['실바스','정찰자','#8caa80',100,19,'질풍 베기'],['드라켄','용혈전사','#b65e4d',135,21,'용의 포효'],['그레이엄','성기사','#d8c58c',145,16,'성역의 빛'],
+['펜리르','늑대기사','#a7aeb3',110,22,'달빛 사냥'],['바스티온','철갑병','#778b91',175,13,'대지 강타'],['에리온','창기사','#a6c0b0',108,21,'섬광 찌르기'],['노크스','암흑검사','#716b9d',98,26,'그림자 베기']
+].map((a,i)=>({id:i,name:a[0],role:a[1],color:a[2],hp:a[3],atk:a[4],skill:a[5],rarity:i<4?'희귀':i<9?'영웅':'전설',owned:i===0}));
+let selected=0,player=null,enemies=[],gold=1000,questKills=0,skillCd=0,attackCd=0,gameOn=false,page='world',gear={weapon:'초보자의 검',armor:'낡은 가죽 갑옷'},inv=[],pullCount=0;
+const $=id=>document.getElementById(id);
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',1500)}
+function renderRoster(){let el=$('startroster');el.innerHTML='';chars.forEach((c,i)=>{let b=document.createElement('button');b.className='char'+(selected===i?' sel':'');b.innerHTML=`<b>${c.name}</b><br>${c.role}<br><small>HP ${c.hp} · ATK ${c.atk}</small>`;b.onclick=()=>{selected=i;renderRoster()};el.appendChild(b)})}renderRoster();
+function spawn(){enemies=[];for(let i=0;i<7;i++)enemies.push({x:100+Math.random()*Math.max(100,W-200),y:100+Math.random()*Math.max(80,H-200),hp:50,max:50,alive:true,hit:0})}
+function start(){let c=chars[selected];c.owned=true;player={x:W/2,y:H/2,hp:c.hp,max:c.hp,atk:c.atk,color:c.color,name:c.name,skill:c.skill,dirX:1,dirY:0};spawn();gameOn=true;$('modal').style.display='none';updateHud();toast(c.name+' 출전!')}
+$('start').onclick=start;
+function updateHud(){$('gold').textContent='금화 '+gold.toLocaleString();$('playerstat').textContent=`Lv.1 · HP ${Math.ceil(player?.hp||0)}`;$('questline').textContent=`필드 몬스터 ${Math.min(questKills,3)}/3 처치하기`;$('questbar').style.width=Math.min(100,questKills/3*100)+'%'}
+let move={x:0,y:0},stick=$('stick'),nub=$('nub'),pid=null;
+function stickMove(e){let r=stick.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,l=Math.hypot(dx,dy),m=35;if(l>m){dx=dx/l*m;dy=dy/l*m}move={x:dx/m,y:dy/m};nub.style.left=(r.width/2-23+dx)+'px';nub.style.top=(r.height/2-23+dy)+'px'}
+stick.onpointerdown=e=>{pid=e.pointerId;stick.setPointerCapture(pid);stickMove(e)};stick.onpointermove=e=>{if(pid===e.pointerId)stickMove(e)};
+function stop(){pid=null;move={x:0,y:0};nub.style.left=(stick.clientWidth/2-23)+'px';nub.style.top=(stick.clientHeight/2-23)+'px'}stick.onpointerup=stop;stick.onpointercancel=stop;
+function attack(skill=false){if(!gameOn)return;if(skill&&skillCd>0){toast('스킬 재사용 대기 중');return}if(!skill&&attackCd>0)return;let r=skill?145:75,dmg=player.atk*(skill?3:1),targets=enemies.filter(e=>e.alive&&Math.hypot(e.x-player.x,e.y-player.y)<r).sort((a,b)=>Math.hypot(a.x-player.x,a.y-player.y)-Math.hypot(b.x-player.x,b.y-player.y)).slice(0,skill?4:1);if(!targets.length){toast('적이 사거리 안에 없어');return}targets.forEach(e=>{e.hp-=dmg;e.hit=12;if(e.hp<=0){e.alive=false;questKills++;gold+=25}});if(skill)skillCd=5;else attackCd=.45;updateHud();toast(skill?player.skill+'!':'공격 적중!')}
+$('attack').onpointerdown=e=>{e.preventDefault();attack(false)};$('skill').onpointerdown=e=>{e.preventDefault();attack(true)};
+$('dodge').onpointerdown=e=>{e.preventDefault();if(player){player.x=Math.max(25,Math.min(W-25,player.x+player.dirX*65));player.y=Math.max(70,Math.min(H-25,player.y+player.dirY*65));toast('회피!')}};
+function showPage(p){page=p;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='world'){$('modal').style.display='none';return}$('modal').style.display='flex';let card=$('modal').firstElementChild;let body='';
+if(p==='summon'){body=`<h2>캐릭터 소환</h2><p>1회 소환에는 금화 100개가 필요해. 이미 보유한 캐릭터가 나오면 금화 50개를 돌려받아.</p><button class="primary" id="pull">1회 소환 · 100G</button><div id="pullresult" class="item">아직 소환하지 않았어.</div>`}
+if(p==='codex'){body='<h2>캐릭터 도감</h2><p>아직 만나지 못한 캐릭터는 정보가 잠겨 있어.</p><div class="roster">'+chars.map(c=>`<div class="char">${c.owned?`<b>${c.name}</b><br>${c.role}<br><small>${c.rarity} · ATK ${c.atk}</small>`:`<b>???</b><br><small>미획득</small>`}</div>`).join('')+'</div>'}
+if(p==='quest'){body=`<h2>모험 임무</h2><div class="item"><b>첫 번째 발걸음</b><br>필드 몬스터 3마리 처치<br>진행도: ${Math.min(questKills,3)}/3<br>보상: 금화 300개 ${questKills>=3?'· 완료!':'· 미완료'}</div><button class="primary" id="claim" ${questKills<3?'disabled':''}>보상 받기</button><div class="item"><b>메인 임무 1 · 잊힌 유적의 문</b><br>고대 유적의 흔적을 찾아라. (스토리 구현 예정)</div>`}
+if(p==='gear'){body=`<h2>장비</h2><p>현재 장비 종류는 무기와 방어구로 구성된 테스트 슬롯이야.</p><div class="item">무기: ${gear.weapon}<br><small>공격력 보너스 +0</small></div><div class="item">방어구: ${gear.armor}<br><small>방어 보너스 +0</small></div><button class="secondary" id="loot">연습용 장비 획득</button><div id="gearmsg" class="muted"></div>`}
+card.innerHTML=`<div class="row"><h1 style="font-size:20px">AETHERNIA</h1><span class="muted">메뉴</span><button class="secondary" style="margin-left:auto" id="close">필드로 돌아가기</button></div><div id="content">${body}</div>`;$('close').onclick=()=>showPage('world');
+if(p==='summon')$('pull').onclick=()=>{if(gold<100){toast('금화가 부족해');return}gold-=100;pullCount++;let pool=chars.slice(1),c=pool[Math.floor(Math.random()*pool.length)],dupe=c.owned;if(!dupe)c.owned=true;else gold+=50;$('pullresult').innerHTML=`<b>${c.name}</b> · ${c.role}<br>${c.rarity} 캐릭터 ${dupe?'중복 획득 · 금화 50 반환':'신규 획득!'}`;updateHud()};
+if(p==='quest'&&questKills>=3)$('claim').onclick=()=>{if(questKills>=3){gold+=300;questKills=0;$('claim').disabled=true;toast('금화 300개 획득!');updateHud()}};
+if(p==='gear')$('loot').onclick=()=>{gear.weapon='수련자의 장검';gear.armor='수호자의 흉갑';$('gearmsg').textContent='장비를 획득했어! (능력치 적용은 다음 단계에서 구현)';toast('장비 획득!')};
 }
-for(let i=0;i<34;i++){let a=i*2.399,r=12+(i%5)*2.3;tree(Math.cos(a)*r,Math.sin(a)*r,.7+(i%4)*.12)}
-const player=new THREE.Group();
-const body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.8,5,10),new THREE.MeshStandardMaterial({color:0x315b9b}));
-body.position.y=1; body.castShadow=true; player.add(body);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.32,16,12),new THREE.MeshStandardMaterial({color:0xe4bd98}));
-head.position.y=1.78; head.castShadow=true; player.add(head);
-const cape=new THREE.Mesh(new THREE.BoxGeometry(.62,.8,.12),new THREE.MeshStandardMaterial({color:0x6e294c}));
-cape.position.set(0,1.05,-.32); player.add(cape);
-player.position.set(0,0,0);scene.add(player);
-const rocks=[];
-for(let i=0;i<18;i++){const m=new THREE.Mesh(new THREE.DodecahedronGeometry(.45+(i%3)*.18),new THREE.MeshStandardMaterial({color:0x777d83}));m.position.set(Math.sin(i*7)*22,.35,Math.cos(i*4)*22);m.castShadow=true;scene.add(m);rocks.push(m)}
-camera.position.set(0,6,9);camera.lookAt(0,1,0);
-let dx=0,dz=0,attackPulse=0;
-const stick=document.getElementById('stick'),nub=document.getElementById('nub');
-let active=null;
-function moveStick(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let x=e.clientX-cx,y=e.clientY-cy;const len=Math.hypot(x,y),max=37;if(len>max){x=x/len*max;y=y/len*max}dx=x/max;dz=y/max;nub.style.transform=`translate(${x}px,${y}px)`}
-stick.addEventListener('pointerdown',e=>{active=e.pointerId;stick.setPointerCapture(active);moveStick(e)});
-stick.addEventListener('pointermove',e=>{if(e.pointerId===active)moveStick(e)});
-function reset(){active=null;dx=dz=0;nub.style.transform='translate(0,0)'}
-stick.addEventListener('pointerup',reset);stick.addEventListener('pointercancel',reset);
-document.getElementById('attack').addEventListener('pointerdown',e=>{e.preventDefault();attackPulse=.35;document.getElementById('status').textContent='공격 동작!'});
-const clock=new THREE.Clock();
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);
- const v=new THREE.Vector3(dx,0,dz);if(v.lengthSq()>.01){v.normalize();player.position.addScaledVector(v,dt*5);player.rotation.y=Math.atan2(v.x,v.z)}
- if(attackPulse>0){attackPulse-=dt;body.rotation.x=Math.sin(attackPulse*18)*.28}
- camera.position.lerp(new THREE.Vector3(player.position.x,player.position.y+6,player.position.z+9),.08);
- camera.lookAt(player.position.x,1,player.position.z);
- renderer.render(scene,camera)}
-animate();
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-</script>
-</body></html>
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+let last=0;
+function frame(t){requestAnimationFrame(frame);let dt=Math.min((t-last)/1000||.016,.04);last=t;ctx.clearRect(0,0,W,H);ctx.fillStyle='#2d4d3e';ctx.fillRect(0,0,W,H);
+for(let y=0;y<H;y+=48)for(let x=0;x<W;x+=48){ctx.fillStyle=((x/48+y/48)%2)?'#315441':'#2d4d3e';ctx.fillRect(x,y,47,47)}
+ctx.fillStyle='#766c51';ctx.beginPath();ctx.moveTo(0,H*.70);ctx.quadraticCurveTo(W*.4,H*.53,W,H*.66);ctx.lineTo(W,H*.82);ctx.quadraticCurveTo(W*.4,H*.67,0,H*.87);ctx.fill();
+for(let i=0;i<20;i++){let x=(i*137+37)%W,y=(i*83+60)%H;ctx.fillStyle='#617c59';ctx.beginPath();ctx.arc(x,y,5+i%4,0,Math.PI*2);ctx.fill()}
+if(gameOn&&player){player.x=Math.max(25,Math.min(W-25,player.x+move.x*180*dt));player.y=Math.max(65,Math.min(H-25,player.y+move.y*180*dt));if(move.x||move.y){player.dirX=move.x;player.dirY=move.y}skillCd=Math.max(0,skillCd-dt);attackCd=Math.max(0,attackCd-dt);
+enemies.forEach(e=>{if(!e.alive)return;let dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy);if(d<240&&d>28){e.x+=dx/d*34*dt;e.y+=dy/d*34*dt}if(d<29){player.hp=Math.max(0,player.hp-7*dt)}e.hit=Math.max(0,e.hit-dt*10);ctx.fillStyle=e.hit>0?'#ffe08a':'#a65447';ctx.beginPath();ctx.arc(e.x,e.y,15,0,Math.PI*2);ctx.fill();ctx.fillStyle='#172019';ctx.fillRect(e.x-17,e.y-25,34,5);ctx.fillStyle='#db6254';ctx.fillRect(e.x-17,e.y-25,34*Math.max(0,e.hp/e.max),5)});
+ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(player.x,player.y+13,17,7,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=player.color;ctx.beginPath();ctx.arc(player.x,player.y,15,0,Math.PI*2);ctx.fill();ctx.fillStyle='#25342d';ctx.fillRect(player.x-5,player.y-3,10,5);ctx.fillStyle='#f1e6bd';ctx.fillRect(player.x+player.dirX*13-2,player.y+player.dirY*13-2,5,5);ctx.fillStyle='#172019';ctx.fillRect(player.x-22,player.y-29,44,5);ctx.fillStyle='#80cf88';ctx.fillRect(player.x-22,player.y-29,44*player.hp/player.max,5);ctx.fillStyle='white';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText(player.name,player.x,player.y-36);
+if(player.hp<=0){gameOn=false;toast('전투 불능! 필드로 돌아가 다시 시작해');$('modal').style.display='flex';$('modal').firstElementChild.innerHTML='<h1>AETHERNIA</h1><p>전투에서 쓰러졌어. 다시 출전할 캐릭터를 선택해.</p><div id="startroster" class="roster"></div><button class="primary" id="start">다시 시작</button>';renderRoster();$('start').onclick=start}
+if(enemies.every(e=>!e.alive)){spawn();toast('새 몬스터 무리가 나타났어!')}updateHud();
+}else{ctx.fillStyle='#fff';ctx.font='16px system-ui';ctx.textAlign='center';ctx.fillText('메뉴에서 모험을 시작해 주세요',W/2,H/2)}
+}
+requestAnimationFrame(frame);
+</script></body></html>
